@@ -473,33 +473,29 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  # Full run
-  python unified_pipeline.py \\
-      --sample-docx "4.22机关医院西院区.docx" \\
-      --observations-file observations.xlsx \\
-      --template "Template-hospital-survailance4.0.docx" \\
-      --event-id "202605012" \\
-      --client "济宁市市直机关医院(西院区)" \\
-      --date-received "2026年4月22日" \\
-      --date-finished "2026年4月25日" \\
-      --output "final_report.docx"
+  # Minimal (interactive prompts for metadata)
+  python unified_pipeline.py -s 样本信息.docx -o 观察值.xlsx -t 模板.docx
 
-  # Interactive mode (prompts for metadata)
+  # Full auto
   python unified_pipeline.py \\
-      --sample-docx "4.22机关医院西院区.docx" \\
-      --observations-file observations.xlsx \\
-      --template "Template-hospital-survailance4.0.docx"
+      -s "4.22机关医院西院区.docx" \\
+      -o observations.xlsx \\
+      -t "Template-hospital-survailance4.0.docx" \\
+      -e "202605012" \\
+      -c "济宁市市直机关医院(西院区)" \\
+      -r "2026年4月22日" \\
+      -f "2026年4月25日"
         """,
     )
-    parser.add_argument("--sample-docx", required=True, help="Path to sample info .docx")
-    parser.add_argument("--observations-file", required=True,
+    parser.add_argument("-s", "--sample-docx", required=True, help="Path to sample info .docx")
+    parser.add_argument("-o", "--observations-file", required=True,
                         help="Path to observations Excel/CSV (phone-OCR output)")
-    parser.add_argument("--template", required=True, help="Path to report template .docx")
+    parser.add_argument("-t", "--template", required=True, help="Path to report template .docx")
     parser.add_argument("--output", default="final_report.docx", help="Output .docx path")
-    parser.add_argument("--event-id", help="Event batch ID (e.g. 202605012)")
-    parser.add_argument("--client", help="Client/hospital name")
-    parser.add_argument("--date-received", help="Date samples were received")
-    parser.add_argument("--date-finished", help="Date testing was completed")
+    parser.add_argument("-e", "--event-id", help="Event batch ID (e.g. 202605012)")
+    parser.add_argument("-c", "--client", help="Client/hospital name")
+    parser.add_argument("-r", "--date-received", help="Date samples were received")
+    parser.add_argument("-f", "--date-finished", help="Date testing was completed")
     parser.add_argument("--inspections", default="细菌菌落总数、金黄色葡萄球菌、溶血性链球菌、铜绿假单胞菌")
     parser.add_argument("--standards", default="GB 15982-2012 医院消毒卫生标准")
     parser.add_argument("--no-interactive", action="store_true", help="Disable interactive prompts")
