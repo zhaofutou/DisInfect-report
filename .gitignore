@@ -1,0 +1,22 @@
+# Test outputs
+test_*.docx
+test_*.xlsx
+*_preprocessed.png
+
+# Python
+__pycache__/
+*.pyc
+.Python
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Sensitive data files (sample data, etc.)
+# *.docx
+# *.xlsx
+# *.pdf
